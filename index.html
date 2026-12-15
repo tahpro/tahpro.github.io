@@ -86,11 +86,11 @@
 
   <h2>Dùng hằng ngày</h2>
   <div class="grid">
-    <a class="tile" style="--d:.05s" href="https://tahpro.github.io/tachi-farm/">
+    <a class="tile" style="--d:.05s" href="https://tahpro.github.io/tachi-farm/" target="_blank" rel="noopener noreferrer">
       <div class="icon">🌱</div>
       <div class="name">TACHI FARM</div>
     </a>
-    <a class="tile" style="--d:.12s" href="https://tahpro.github.io/ghi-chu/">
+    <a class="tile" style="--d:.12s" href="https://tahpro.github.io/ghi-chu/" target="_blank" rel="noopener noreferrer">
       <div class="icon">📝</div>
       <div class="name">Ghi chú</div>
     </a>
@@ -98,11 +98,11 @@
 
   <h2>Trang web</h2>
   <div class="grid">
-    <a class="tile" style="--d:.19s" href="https://tahpro.github.io/tachi-farm-web/">
+    <a class="tile" style="--d:.19s" href="https://tahpro.github.io/tachi-farm-web/" target="_blank" rel="noopener noreferrer">
       <div class="icon">🌿</div>
       <div class="name">Web TACHI FARM</div>
     </a>
-    <a class="tile" style="--d:.26s" href="https://tahpro.github.io/my-pham-nhat/">
+    <a class="tile" style="--d:.26s" href="https://tahpro.github.io/my-pham-nhat/" target="_blank" rel="noopener noreferrer">
       <div class="icon">🌸</div>
       <div class="name">Shunyu Japan</div>
     </a>
@@ -110,11 +110,11 @@
 
   <h2>Giải trí</h2>
   <div class="grid">
-    <a class="tile" style="--d:.40s" href="https://tahpro.github.io/luan-sim/">
+    <a class="tile" style="--d:.40s" href="https://tahpro.github.io/luan-sim/" target="_blank" rel="noopener noreferrer">
       <div class="icon">🔮</div>
       <div class="name">Luận SIM Bát Cực Linh Số</div>
     </a>
-    <a class="tile" style="--d:.47s" href="https://tahpro.github.io/game-bai/">
+    <a class="tile" style="--d:.47s" href="https://tahpro.github.io/game-bai/" target="_blank" rel="noopener noreferrer">
       <div class="icon">🃏</div>
       <div class="name">Game bài</div>
     </a>
@@ -122,11 +122,11 @@
 
   <h2>Quản trị</h2>
   <div class="grid">
-    <a class="tile" style="--d:.54s" href="https://tahpro.github.io/tachi-farm-web/admin.html">
+    <a class="tile" style="--d:.54s" href="https://tahpro.github.io/tachi-farm-web/admin.html" target="_blank" rel="noopener noreferrer">
       <div class="icon">🛠️</div>
       <div class="name">Quản trị Web TACHI FARM</div>
     </a>
-    <a class="tile" style="--d:.61s" href="https://tahpro.github.io/my-pham-nhat/admin.html">
+    <a class="tile" style="--d:.61s" href="https://tahpro.github.io/my-pham-nhat/admin.html" target="_blank" rel="noopener noreferrer">
       <div class="icon">🛠️</div>
       <div class="name">Quản trị Shunyu Japan</div>
     </a>
@@ -143,7 +143,12 @@
         e.preventDefault();
         if (o.classList.contains("dang-mo")) return;
         o.classList.add("dang-mo");
-        setTimeout(function () { window.location.href = o.href; }, 210);
+        var tabMoi = window.open("", "_blank");
+        setTimeout(function () {
+          o.classList.remove("dang-mo");
+          if (tabMoi) { tabMoi.opener = null; tabMoi.location.href = o.href; }
+          else { window.open(o.href, "_blank", "noopener"); }
+        }, 210);
       });
     });
   })();
