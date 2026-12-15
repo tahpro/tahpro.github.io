@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TACHI</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #0f2e1f 0%, #14532d 55%, #1b6b3a 100%);
+    min-height: 100vh; color: #f2f7f3; padding: 40px 20px 56px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 {
+    font-size: 40px; letter-spacing: 6px; font-weight: 800; text-align: center;
+    animation: truotXuong .55s cubic-bezier(.22,.61,.36,1) both;
+  }
+  h2 {
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    opacity: .65; margin: 28px 4px 12px;
+    animation: truotTrai .55s cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes truotXuong {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes truotTrai {
+    from { opacity: 0; transform: translateX(-18px); }
+    to { opacity: .65; transform: translateX(0); }
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  a.tile {
+    display: block; text-decoration: none; color: inherit;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 18px; padding: 22px 20px;
+    opacity: 0;
+    animation: oTruotLen .55s cubic-bezier(.22,.61,.36,1) forwards;
+    animation-delay: var(--d, 0s);
+    transition: transform .28s cubic-bezier(.22,.61,.36,1),
+                background .28s ease, border-color .28s ease, box-shadow .28s ease;
+    -webkit-tap-highlight-color: transparent;
+    will-change: transform;
+  }
+  @keyframes oTruotLen {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  a.tile:hover {
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.38);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(0,0,0,.28);
+  }
+  a.tile:active, a.tile.dang-mo {
+    background: rgba(255,255,255,.18);
+    border-color: rgba(255,255,255,.5);
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 18px 36px rgba(0,0,0,.32);
+  }
+  .icon {
+    font-size: 30px; line-height: 1; display: inline-block;
+    transition: transform .28s cubic-bezier(.22,.61,.36,1);
+  }
+  a.tile:hover .icon { transform: translateY(-2px) scale(1.12); }
+  a.tile:active .icon, a.tile.dang-mo .icon { transform: scale(1.18); }
+  .name { font-size: 18px; font-weight: 700; margin-top: 12px; }
+  footer {
+    text-align: center; opacity: .45; font-size: 12.5px; margin-top: 44px;
+    animation: truotLenNhe .7s ease .55s both;
+  }
+  @keyframes truotLenNhe {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: .45; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    h1, h2, a.tile, footer { animation: none; }
+    a.tile { opacity: 1; transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>TACHI</h1>
+
+  <h2>Dùng hằng ngày</h2>
+  <div class="grid">
+    <a class="tile" style="--d:.05s" href="https://tahpro.github.io/tachi-farm/">
+      <div class="icon">🌱</div>
+      <div class="name">TACHI FARM</div>
+    </a>
+    <a class="tile" style="--d:.12s" href="https://tahpro.github.io/ghi-chu/">
+      <div class="icon">📝</div>
+      <div class="name">Ghi chú</div>
+    </a>
+  </div>
+
+  <h2>Trang web</h2>
+  <div class="grid">
+    <a class="tile" style="--d:.19s" href="https://tahpro.github.io/tachi-farm-web/">
+      <div class="icon">🌿</div>
+      <div class="name">Web TACHI FARM</div>
+    </a>
+    <a class="tile" style="--d:.26s" href="https://tahpro.github.io/my-pham-nhat/">
+      <div class="icon">🌸</div>
+      <div class="name">Shunyu Japan</div>
+    </a>
+  </div>
+
+  <h2>Quản trị</h2>
+  <div class="grid">
+    <a class="tile" style="--d:.33s" href="https://tahpro.github.io/tachi-farm-web/admin.html">
+      <div class="icon">🛠️</div>
+      <div class="name">Quản trị Web TACHI FARM</div>
+    </a>
+    <a class="tile" style="--d:.40s" href="https://tahpro.github.io/my-pham-nhat/admin.html">
+      <div class="icon">🛠️</div>
+      <div class="name">Quản trị Shunyu Japan</div>
+    </a>
+  </div>
+
+  <footer>TACHI</footer>
+</div>
+<script>
+  (function () {
+    var giamChuyenDong = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("a.tile").forEach(function (o) {
+      o.addEventListener("click", function (e) {
+        if (giamChuyenDong || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        if (o.classList.contains("dang-mo")) return;
+        o.classList.add("dang-mo");
+        setTimeout(function () { window.location.href = o.href; }, 210);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
